@@ -29,3 +29,6 @@ _*.txt
 # 编辑器与会话数据
 .claude/
 memory/
+
+# 从历史版本抽出的测试夹具（update/import 测试会自己重抽）
+configurator/_test/oldv/

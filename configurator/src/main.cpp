@@ -853,7 +853,7 @@ void UpdateFromOld() {
     }
 
     std::wstring base = usable.empty() ? L"点名器" : W(usable[0].name);
-    std::wstring suggest = base + L"_点名系统_v0.5.html";
+    std::wstring suggest = base + L"_点名系统_v0.6.html";
     wchar_t file[MAX_PATH];
     wcsncpy(file, suggest.c_str(), MAX_PATH - 1);
     file[MAX_PATH - 1] = 0;
@@ -1328,7 +1328,7 @@ LRESULT CALLBACK MainProc(HWND h, UINT m, WPARAM w, LPARAM l) {
 
             // 版本号放标题条右端，下面那行留给导出按钮
             RECT ver = {rc.right - S(130), S(20), rc.right - S(24), S(44)};
-            DrawTextC(dc, L"v0.5", ver, kMuted, g_fSmall,
+            DrawTextC(dc, L"v0.6", ver, kMuted, g_fSmall,
                       DT_RIGHT | DT_SINGLELINE | DT_VCENTER);
 
             EndPaint(h, &ps);

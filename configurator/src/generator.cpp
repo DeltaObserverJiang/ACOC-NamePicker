@@ -127,7 +127,9 @@ bool Build(const std::string& tpl, const Config& c, std::string& out,
            std::string& err) {
     std::map<std::string, bool> f;
     for (const auto& kv : c.features) f[kv.first] = kv.second;
-    f["theme_switch"] = f["theme_at"] && f["theme_classic"];
+    f["theme_switch"] = static_cast<int>(f["theme_at"]) +
+                        static_cast<int>(f["theme_classic"]) +
+                        static_cast<int>(f["theme_bauhaus"]) >= 2;
     f["other"] = f["theme_switch"] || f["data"] || f["exp"] || f["glitch"];
     f["menu"] = f["prob"] || f["fixed"] || f["stats"] || f["other"];
     f["modeswitch"] = f["deduct"] || f["multi"] || f["char"];
@@ -151,7 +153,12 @@ bool Build(const std::string& tpl, const Config& c, std::string& out,
 
     out = Strip(tpl, f);
 
-    std::string theme = f["theme_at"] ? "at" : "classic";
+    // 有主题开关时按 at > classic > bauhaus 取第一个启用的；
+    // 三个都关时退回 classic —— 它的样式就是 :root 里的基础值，不依赖任何被裁掉的皮肤块
+    std::string theme = f["theme_at"] ? "at"
+                        : f["theme_classic"] ? "classic"
+                        : f["theme_bauhaus"] ? "bauhaus"
+                        : "classic";
     std::string feats = "{";
     bool first = true;
     for (const auto& kv : f) {

@@ -22,140 +22,156 @@ DST = os.path.join(ROOT, "configurator", "res", "template.html")
 
 # (起始行, 结束行, 功能名)，行号从 1 开始且含两端
 WRAPS = [
-    (348, 348, "theme_classic"),   # :root 中的经典主题背景图
-    (625, 788, "theme_at"),   # AT 主题全部样式
-    (790, 818, "theme_switch"),   # 主题切换动画与切换控件
-    (856, 869, "roster"),   # 启动装载界面
-    (890, 901, "multi"),   # 连续抽取界面
-    (903, 914, "char"),   # 轮字抽取界面
-    (922, 922, "menu"),   # 设置按钮
-    (935, 937, "deduct"),   # 模式选择：不重复
-    (938, 940, "multi"),   # 连续抽取界面
-    (941, 943, "char"),   # 轮字抽取界面
-    (956, 962, "modeswitch"),   # 当前模式信息 + 重载模式
-    (964, 964, "prob"),   # 概率修改
-    (965, 965, "fixed"),   # 顺位设定
-    (966, 966, "stats"),   # 统计数据
-    (967, 967, "other"),   # 其他页
-    (969, 971, "prob"),   # 概率修改
-    (972, 975, "fixed"),   # 顺位设定
-    (976, 978, "stats"),   # 统计数据
-    (979, 1006, "other"),   # 其他页
-    (980, 989, "theme_switch"),   # 主题切换动画与切换控件
-    (990, 997, "data"),   # 高级数据管理
-    (998, 998, "exp"),   # 实验性功能
-    (1001, 1004, "glitch"),   # 故障跳跃
-    (1014, 1014, "theme_switch"),   # 主题切换动画与切换控件
-    (1509, 1531, "roster"),   # 启动装载界面
-    (1693, 1929, "multi"),   # 连续抽取界面
-    (1931, 2044, "char"),   # 轮字抽取界面
-    (2142, 2170, "menu"),   # 设置按钮
-    (2172, 2187, "prob"),   # 概率修改
-    (2189, 2197, "fixed"),   # 顺位设定
-    (2204, 2234, "stats"),   # 统计数据
-    (2236, 2249, "exp"),   # 实验性功能
-    (2251, 2256, "glitch"),   # 故障跳跃
-    (2258, 2293, "data"),   # 高级数据管理
-    (2295, 2344, "theme_switch"),   # 主题切换动画与切换控件
+    (348, 348, 'theme_classic'),
+    (625, 788, 'theme_at'),
+    (790, 818, 'theme_switch'),
+    (1067, 1080, 'roster'),
+    (1101, 1112, 'multi'),
+    (1114, 1125, 'char'),
+    (1133, 1133, 'menu'),
+    (1146, 1148, 'deduct'),
+    (1149, 1151, 'multi'),
+    (1152, 1154, 'char'),
+    (1167, 1173, 'modeswitch'),
+    (1175, 1175, 'prob'),
+    (1176, 1176, 'fixed'),
+    (1177, 1177, 'stats'),
+    (1178, 1178, 'other'),
+    (1180, 1182, 'prob'),
+    (1183, 1186, 'fixed'),
+    (1187, 1189, 'stats'),
+    (1190, 1217, 'other'),
+    (1191, 1200, 'theme_switch'),
+    (1201, 1208, 'data'),
+    (1209, 1209, 'exp'),
+    (1212, 1215, 'glitch'),
+    (1225, 1225, 'theme_switch'),
+    (2284, 2289, 'modeswitch'),
+    (1747, 1769, 'roster'),
+    (1931, 2167, 'multi'),
+    (2169, 2282, 'char'),
+    (2380, 2408, 'menu'),
+    (2410, 2425, 'prob'),
+    (2427, 2435, 'fixed'),
+    (2442, 2472, 'stats'),
+    (2474, 2487, 'exp'),
+    (2489, 2494, 'glitch'),
+    (2496, 2531, 'data'),
+    (2533, 2615, 'theme_switch'),
+    (820, 1029, 'theme_bauhaus'),
+    (1227, 1243, 'theme_bauhaus'),
+    (1678, 1680, 'theme_bauhaus'),
+    (1721, 1721, 'theme_bauhaus'),
+    (2540, 2541, 'theme_bauhaus'),
 ]
 
-# 整段替换：(起始行, 结束行, 替换文本)
 REPLACES = [
-    (860, 864, "@@ROSTER_BTN@@"),
-    (1169, 1180, "@@BOOT_TAIL@@"),
-    (1185, 1250, "@@ROSTER_CONST@@"),
-    (1509, 1512, "@@ROSTER_LISTENER@@"),
-    (1018, 1018, "        const FEATURES = @@FEATURES@@;"),
+    (1071, 1075, '@@ROSTER_BTN@@'),
+    (1398, 1409, '@@BOOT_TAIL@@'),
+    (1414, 1479, '@@ROSTER_CONST@@'),
+    (1747, 1750, '@@ROSTER_LISTENER@@'),
+    (1247, 1247, '        const FEATURES = @@FEATURES@@;'),
 ]
 
-# 边界自检：(行号, 该行必须包含的原文片段)
 CHECK = [
-    (348, "--bg-image: url(data:image/webp;base64,UklGRmi6AABXRUJQV"),
-    (348, "--bg-image: url(data:image/webp;base64,UklGRmi6AABXRUJQV"),
-    (625, "/* ====================================================="),
-    (788, "}"),
-    (790, "/* ====================================================="),
-    (818, "html[data-theme=\"at\"] .theme-desc { color: #cdd5e5; }"),
-    (856, "<div class=\"startup-screen hidden\" id=\"startupScreen\" st"),
-    (869, "</div>"),
-    (890, "<div class=\"multi-container fade-component ui-hidden\" id"),
-    (901, "</div>"),
-    (903, "<div class=\"char-mode-container fade-component ui-hidden"),
-    (914, "</div>"),
-    (922, "<div class=\"menu-btn fade-component ui-hidden\" id=\"openM"),
-    (922, "<div class=\"menu-btn fade-component ui-hidden\" id=\"openM"),
-    (935, "<div class=\"mode-option-zone\" id=\"zone-deduct\" data-targ"),
-    (937, "</div>"),
-    (938, "<div class=\"mode-option-zone\" id=\"zone-multi\" data-targe"),
-    (940, "</div>"),
-    (941, "<div class=\"mode-option-zone\" id=\"zone-char\" data-target=\"char\">"),
-    (943, "</div>"),
-    (956, "<div class=\"mode-control-area\">"),
-    (962, "</div>"),
-    (964, "<button class=\"tab-btn active\" data-tab=\"prob\">概率修改</button>"),
-    (964, "<button class=\"tab-btn active\" data-tab=\"prob\">概率修改</button>"),
-    (965, "<button class=\"tab-btn\" data-tab=\"fixed\">顺位设定</button>"),
-    (965, "<button class=\"tab-btn\" data-tab=\"fixed\">顺位设定</button>"),
-    (966, "<button class=\"tab-btn\" data-tab=\"stats\">统计数据</button>"),
-    (966, "<button class=\"tab-btn\" data-tab=\"stats\">统计数据</button>"),
-    (967, "<button class=\"tab-btn\" data-tab=\"other\">其他</button>"),
-    (967, "<button class=\"tab-btn\" data-tab=\"other\">其他</button>"),
-    (969, "<div class=\"tab-content active\" id=\"tab-prob\">"),
-    (971, "</div>"),
-    (972, "<div class=\"tab-content\" id=\"tab-fixed\">"),
-    (975, "</div>"),
-    (976, "<div class=\"tab-content\" id=\"tab-stats\">"),
-    (978, "</div>"),
-    (979, "<div class=\"tab-content\" id=\"tab-other\">"),
-    (1006, "</div>"),
-    (980, "<h3>界面主题</h3>"),
-    (989, "<hr class=\"menu-hr\" style=\"border:none; border-top:1px s"),
-    (990, "<h3>高级数据管理</h3>"),
-    (997, "<hr class=\"menu-hr\" style=\"border:none; border-top:1px s"),
-    (998, "<button class=\"small-btn\" id=\"unlockExpBtn\" style=\"color"),
-    (998, "<button class=\"small-btn\" id=\"unlockExpBtn\" style=\"color"),
-    (1001, "<label style=\"font-size: 0.9rem; color: var(--primary-co"),
-    (1004, "</label>"),
-    (1014, "<div class=\"theme-wipe\" id=\"themeWipe\"><i></i><i></i><i>"),
-    (1014, "<div class=\"theme-wipe\" id=\"themeWipe\"><i></i><i></i><i>"),
-    (1509, "CLASS_PRESETS.forEach((p, i) => {"),
-    (1531, "});"),
-    (1693, "let multiDrawCount = 12; let multiColsData = []; let mul"),
-    (1929, "});"),
-    (1931, "let charColsData = []; let charWinner = null; let charAn"),
-    (2044, "});"),
-    (2142, "document.getElementById('openMenuBtn').addEventListener("),
-    (2170, "});"),
-    (2172, "function renderProbTable() {"),
-    (2187, "}"),
-    (2189, "function renderFixedTable() {"),
-    (2197, "}"),
-    (2204, "function updateStatsTable() {"),
-    (2234, "}"),
-    (2236, "document.getElementById('unlockExpBtn').addEventListener"),
-    (2249, "});"),
-    (2251, "document.getElementById('glitchProbInput').addEventListe"),
-    (2256, "});"),
-    (2258, "document.getElementById('exportConfigBtn').addEventListe"),
-    (2293, "});"),
-    (2295, "const themeWipe = document.getElementById('themeWipe');"),
-    (2344, "updateThemePanel();"),
-    (860, "<div style=\"max-height:44vh; overflow-y:auto; margin:0 -"),
-    (864, "</div>"),
-    (1169, "setTimeout(() => {"),
-    (1180, "}, 400);"),
-    (1185, "/* 班级名单：由配置器写入 */"),
-    (1250, "];"),
-    (1509, "CLASS_PRESETS.forEach((p, i) => {"),
-    (1512, "});"),
-    (1018, "const FEATURES = {char: true, data: true, deduct: true, "),
-    (1018, "const FEATURES = {char: true, data: true, deduct: true, "),
+    (348, '--bg-image: url(data:image/webp;base64,UklGRmi6AABXRUJQV'),
+    (348, '--bg-image: url(data:image/webp;base64,UklGRmi6AABXRUJQV'),
+    (625, '/* ====================================================='),
+    (788, '}'),
+    (790, '/* ====================================================='),
+    (818, 'html[data-theme="at"] .theme-desc { color: #cdd5e5; }'),
+    (1067, '<div class="startup-screen hidden" id="startupScreen" st'),
+    (1080, '</div>'),
+    (1101, '<div class="multi-container fade-component ui-hidden" id'),
+    (1112, '</div>'),
+    (1114, '<div class="char-mode-container fade-component ui-hidden'),
+    (1125, '</div>'),
+    (1133, '<div class="menu-btn fade-component ui-hidden" id="openM'),
+    (1133, '<div class="menu-btn fade-component ui-hidden" id="openM'),
+    (1146, '<div class="mode-option-zone" id="zone-deduct" data-targ'),
+    (1148, '</div>'),
+    (1149, '<div class="mode-option-zone" id="zone-multi" data-targe'),
+    (1151, '</div>'),
+    (1152, '<div class="mode-option-zone" id="zone-char" data-target="char">'),
+    (1154, '</div>'),
+    (1167, '<div class="mode-control-area">'),
+    (1173, '</div>'),
+    (2284, "document.getElementById('triggerModeSelectBtn').addEventListener"),
+    (2289, '});'),
+    (1175, '<button class="tab-btn active" data-tab="prob">概率修改</button>'),
+    (1175, '<button class="tab-btn active" data-tab="prob">概率修改</button>'),
+    (1176, '<button class="tab-btn" data-tab="fixed">顺位设定</button>'),
+    (1176, '<button class="tab-btn" data-tab="fixed">顺位设定</button>'),
+    (1177, '<button class="tab-btn" data-tab="stats">统计数据</button>'),
+    (1177, '<button class="tab-btn" data-tab="stats">统计数据</button>'),
+    (1178, '<button class="tab-btn" data-tab="other">其他</button>'),
+    (1178, '<button class="tab-btn" data-tab="other">其他</button>'),
+    (1180, '<div class="tab-content active" id="tab-prob">'),
+    (1182, '</div>'),
+    (1183, '<div class="tab-content" id="tab-fixed">'),
+    (1186, '</div>'),
+    (1187, '<div class="tab-content" id="tab-stats">'),
+    (1189, '</div>'),
+    (1190, '<div class="tab-content" id="tab-other">'),
+    (1217, '</div>'),
+    (1191, '<h3>界面主题</h3>'),
+    (1200, '<hr class="menu-hr" style="border:none; border-top:1px s'),
+    (1201, '<h3>高级数据管理</h3>'),
+    (1208, '<hr class="menu-hr" style="border:none; border-top:1px s'),
+    (1209, '<button class="small-btn" id="unlockExpBtn" style="color'),
+    (1209, '<button class="small-btn" id="unlockExpBtn" style="color'),
+    (1212, '<label style="font-size: 0.9rem; color: var(--primary-co'),
+    (1215, '</label>'),
+    (1225, '<div class="theme-wipe" id="themeWipe"><i></i><i></i><i>'),
+    (1225, '<div class="theme-wipe" id="themeWipe"><i></i><i></i><i>'),
+    (1747, 'CLASS_PRESETS.forEach((p, i) => {'),
+    (1769, '});'),
+    (1931, 'let multiDrawCount = 12; let multiColsData = []; let mul'),
+    (2167, '});'),
+    (2169, 'let charColsData = []; let charWinner = null; let charAn'),
+    (2282, '});'),
+    (2380, "document.getElementById('openMenuBtn').addEventListener("),
+    (2408, '});'),
+    (2410, 'function renderProbTable() {'),
+    (2425, '}'),
+    (2427, 'function renderFixedTable() {'),
+    (2435, '}'),
+    (2442, 'function updateStatsTable() {'),
+    (2472, '}'),
+    (2474, "document.getElementById('unlockExpBtn').addEventListener"),
+    (2487, '});'),
+    (2489, "document.getElementById('glitchProbInput').addEventListe"),
+    (2494, '});'),
+    (2496, "document.getElementById('exportConfigBtn').addEventListe"),
+    (2531, '});'),
+    (2533, "const themeWipe = document.getElementById('themeWipe');"),
+    (2615, 'updateThemePanel();'),
+    (1071, '<div style="max-height:44vh; overflow-y:auto; margin:0 -'),
+    (1075, '</div>'),
+    (1398, 'setTimeout(() => {'),
+    (1409, '}, 400);'),
+    (1414, '/* 班级名单：由配置器写入 */'),
+    (1479, '];'),
+    (1747, 'CLASS_PRESETS.forEach((p, i) => {'),
+    (1750, '});'),
+    (1247, 'const FEATURES = {char: true, data: true, deduct: true, '),
+    (1247, 'const FEATURES = {char: true, data: true, deduct: true, '),
+    (820, '/* ====================================================='),
+    (821, '包豪斯节点 [BAUHAUS]'),
+    (1029, 'html[data-theme="bauhaus"] .theme-wipe span'),
+    (1227, '<!-- 包豪斯主题的构成主义装饰层'),
+    (1228, '<div class="bh-layer" aria-hidden="true">'),
+    (1243, '</div>'),
+    (1678, 'MODE_COLORS.bauhaus ='),
+    (1680, 'MODE_SOFT.bauhaus ='),
+    (1721, 'ITEM_HEIGHT_VH.bauhaus = 0.07;'),
+    (2540, 'THEME_INFO.bauhaus ='),
+    (2541, "THEME_ORDER.push('bauhaus');"),
 ]
 
-# 这一版表格对应的 index.html 行数
-EXPECT_LINES = 2376
+EXPECT_LINES = 2647
 
-CSS_END, BODY_END = 820, 1015
+CSS_END, BODY_END = 1031, 1244
 
 # 全局文本替换：模板里的主题名要留给配置器填
 SUBS = [

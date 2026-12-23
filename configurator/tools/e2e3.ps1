@@ -146,7 +146,9 @@ function Ctl($parent, $id) {
 function DismissBox($main, $owner) {
   $dlg = [B2]::FindTopDialog($main, $owner)
   if ($dlg -eq [IntPtr]::Zero) { return $false }
-  RealClick ([B2]::FirstButton($dlg, 2, 1))
+  # 锁屏 / 远程会话下桌面鼠标点不到；直接给自己那个「确定」按钮投 BM_CLICK。
+  $btn = [B2]::FirstButton($dlg, 2, 1)
+  if ($btn -ne [IntPtr]::Zero) { [void][B2]::PostMessage($btn, 0x00F5, [IntPtr]::Zero, [IntPtr]::Zero) }
   Start-Sleep -Milliseconds 400
   return $true
 }

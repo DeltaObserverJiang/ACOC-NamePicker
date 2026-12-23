@@ -17,7 +17,7 @@ TITLE = "安装 A.C.O.C. 点名系统配置器"
 
 kInstallBtn, kCancelBtn, kStatus = 104, 105, 108
 # 跟着发行版本走：覆盖安装后注册表里记的版本号应当就是它
-EXPECT_VERSION = "0.5"
+EXPECT_VERSION = "0.6"
 
 class RECT(ctypes.Structure):
     _fields_ = [("l", ctypes.c_long), ("t", ctypes.c_long),
@@ -122,22 +122,15 @@ def set_stored_version(v):
 
 
 def dismiss_done(pid, main):
-    """卸载完会弹一个模态框。合成消息对它无效，只能真点。"""
+    """卸载完会弹一个模态框。给它自己那个「确定」按钮投 BM_CLICK 最稳，
+    桌面上没有可用的鼠标（锁屏、远程会话）时用鼠标点会点空。"""
     end = time.time() + 8
     while time.time() < end:
         d = find_window(pid, "#32770")
         if d:
             btn = u32.GetDlgItem(d, 2) or u32.GetDlgItem(d, 1)
             if btn:
-                r = RECT()
-                u32.GetWindowRect(btn, ctypes.byref(r))
-                u32.SetForegroundWindow(d)
-                time.sleep(0.25)
-                u32.SetCursorPos((r.l + r.r) // 2, (r.t + r.b) // 2)
-                time.sleep(0.2)
-                u32.mouse_event(0x0002, 0, 0, 0, 0)
-                time.sleep(0.06)
-                u32.mouse_event(0x0004, 0, 0, 0, 0)
+                u32.PostMessageW(btn, 0x00F5, 0, 0)  # BM_CLICK
                 time.sleep(0.4)
             return True
         time.sleep(0.15)

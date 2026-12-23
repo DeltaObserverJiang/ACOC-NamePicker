@@ -12,12 +12,13 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 TPL = os.path.join(ROOT, "configurator", "res", "template.html")
 
 ALL = ["deduct", "multi", "char", "prob", "fixed", "stats",
-       "theme_at", "theme_classic", "roster", "data", "exp", "glitch"]
+       "theme_at", "theme_classic", "theme_bauhaus", "roster", "data", "exp", "glitch"]
 
 
 def derive(f):
     g = dict(f)
-    g["theme_switch"] = f["theme_at"] and f["theme_classic"]
+    g["theme_switch"] = (int(bool(f["theme_at"])) + int(bool(f["theme_classic"]))
+                         + int(bool(f["theme_bauhaus"]))) >= 2
     g["other"] = (g["theme_switch"] or f["data"] or f["exp"] or f["glitch"])
     g["menu"] = (f["prob"] or f["fixed"] or f["stats"] or g["other"])
     g["modeswitch"] = f["deduct"] or f["multi"] or f["char"]
@@ -76,7 +77,8 @@ def build(en, students, cname):
     const, btn, listener, tail = rosters(students, cname)
     feats = "{" + ", ".join("%s: %s" % (k, "true" if derive(en)[k] else "false")
                             for k in sorted(derive(en))) + "}"
-    theme = "at" if en["theme_at"] else "classic"
+    theme = ("at" if en["theme_at"] else "classic" if en["theme_classic"]
+             else "bauhaus" if en["theme_bauhaus"] else "classic")
     for a, b in [("@@ROSTER_CONST@@", const), ("@@ROSTER_BTN@@", btn),
                  ("@@ROSTER_LISTENER@@", listener), ("@@BOOT_TAIL@@", tail),
                  ("@@FEATURES@@", feats), ("@@THEME@@", theme)]:

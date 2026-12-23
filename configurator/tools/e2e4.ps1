@@ -154,7 +154,9 @@ function Ctl($parent, $id) {
 function DismissBox($main, $owner) {
   $dlg = [B4]::FindTopDialog($main, $owner)
   if ($dlg -eq [IntPtr]::Zero) { return $false }
-  RealClick ([B4]::FirstButton($dlg, 2, 1))
+  # 锁屏 / 远程会话下桌面鼠标点不到；直接给自己那个「确定」按钮投 BM_CLICK。
+  $btn = [B4]::FirstButton($dlg, 2, 1)
+  if ($btn -ne [IntPtr]::Zero) { [void][B4]::PostMessage($btn, 0x00F5, [IntPtr]::Zero, [IntPtr]::Zero) }
   Start-Sleep -Milliseconds 400
   return $true
 }
@@ -210,7 +212,7 @@ Note ("第二个对话框标题=" + [B4]::Txt($sdlg))
 $sbox = [B4]::FindFileNameBox($sdlg)
 $sname = [B4]::Text($sbox)
 Note ("默认输出文件名=" + $sname)
-Check ($sname -like "*_点名系统_v0.5.html") "默认文件名带班级名与版本号"
+Check ($sname -like "*_点名系统_v0.6.html") "默认文件名带班级名与版本号"
 [void][B4]::SendMessage($sbox, $WM_SETTEXT, [IntPtr]::Zero, $Dst)
 Start-Sleep -Milliseconds 400
 ClickBtn ([B4]::FirstButton($sdlg, 1, 2))

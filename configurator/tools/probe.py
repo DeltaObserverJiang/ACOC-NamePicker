@@ -82,7 +82,7 @@ setTimeout(function () {
         };
         r.mismatch = [];
         for (var k in r.want) if (r.present[k] !== r.want[k]) r.mismatch.push(k);
-        if (FEATURES.theme_switch) { switchTheme('classic'); }
+        if (FEATURES.theme_switch) { switchTheme(nextTheme()); }
         r.afterSwitch = document.documentElement.getAttribute('data-theme');
         r.err = window.__err;
     } catch (e) { r.fatal = e.message + ' | ' + (e.stack || '').split('\n')[1]; }

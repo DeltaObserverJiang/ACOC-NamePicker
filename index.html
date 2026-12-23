@@ -817,6 +817,217 @@
         html[data-theme="at"] .theme-name { color: #ffffff; }
         html[data-theme="at"] .theme-desc { color: #cdd5e5; }
 
+        /* ==================================================================
+           包豪斯节点 [BAUHAUS]：包豪斯 × 构成主义，纸白 / 墨黑 / 红黄蓝三原色。
+           所有规则都限定在 html[data-theme="bauhaus"] 之下，另外两套主题不受影响。
+           ================================================================== */
+        html[data-theme="bauhaus"] {
+            --bh-paper: #eae3d2;
+            --bh-paper-hi: #f4efe2;
+            --bh-ink: #141414;
+            --bh-red: #d93a2b;
+            --bh-blue: #1f4e9c;
+            --bh-yellow: #f2c230;
+            --bh-top-h: clamp(46px, 7vh, 68px);
+            --bh-bottom-h: clamp(78px, 12vh, 120px);
+            --bh-rail-w: clamp(250px, 22vw, 360px);
+            --bh-side-w: clamp(44px, 6vw, 84px);
+            --bh-item-h: 7vh;
+            --bh-latin: 'Oswald', 'Noto Sans SC', sans-serif;
+            --bh-cjk: 'Noto Sans SC', 'Oswald', sans-serif;
+            --zone-random: #d93a2b;
+            --zone-deduct: #1f4e9c;
+            --zone-multi: #b07a00;
+            --zone-char: #141414;
+        }
+        html[data-theme="bauhaus"] body { background-color: var(--bh-paper); color: var(--bh-ink); font-family: var(--bh-cjk); }
+        html[data-theme="bauhaus"] .bg-layer,
+        html[data-theme="bauhaus"] .bg-tint,
+        html[data-theme="bauhaus"] #circuitCanvas,
+        html[data-theme="bauhaus"] .cyber-decor-layer,
+        html[data-theme="bauhaus"] .crt-overlay,
+        html[data-theme="bauhaus"] .system-log-container,
+        html[data-theme="bauhaus"] .copyright-text,
+        html[data-theme="bauhaus"] .at-lists-layer { display: none !important; }
+
+        /* --- 装饰层：网格 / 顶栏 / 圆盘 / 斜楔 / 黄条 / 斜线 / 红色侧栏 --- */
+        .bh-layer { display: none; }
+        html[data-theme="bauhaus"] .bh-layer { display: block; position: fixed; inset: 0; z-index: 4; pointer-events: none; overflow: hidden; background-image: linear-gradient(rgba(20,20,20,0.075) 1px, transparent 1px), linear-gradient(90deg, rgba(20,20,20,0.075) 1px, transparent 1px); background-size: 64px 64px; }
+        html[data-theme="bauhaus"] .bh-top { position: fixed; left: 0; right: 0; top: 0; height: var(--bh-top-h); display: flex; align-items: center; gap: 1.6vw; padding: 0 2.2vw; background: var(--bh-ink); color: var(--bh-paper); border-bottom: 4px solid var(--bh-red); }
+        html[data-theme="bauhaus"] .bh-logo { font-family: var(--bh-latin); font-weight: 700; font-size: 1.35rem; letter-spacing: 0.08em; }
+        html[data-theme="bauhaus"] .bh-top-mark { width: 12px; height: 12px; background: var(--bh-red); flex: none; }
+        html[data-theme="bauhaus"] .bh-top-sub { font-family: var(--bh-latin); font-weight: 500; font-size: 0.72rem; letter-spacing: 0.3em; color: rgba(240,235,225,0.75); text-transform: uppercase; white-space: nowrap; }
+        html[data-theme="bauhaus"] .bh-top-right { margin-left: auto; display: flex; align-items: center; gap: 1rem; font-family: var(--bh-latin); }
+        html[data-theme="bauhaus"] .bh-tag { font-size: 0.68rem; letter-spacing: 0.2em; color: var(--bh-yellow); border: 2px solid var(--bh-yellow); padding: 0.22rem 0.6rem; text-transform: uppercase; white-space: nowrap; }
+        html[data-theme="bauhaus"] .bh-no { font-weight: 700; font-size: 0.95rem; letter-spacing: 0.1em; color: var(--bh-paper); }
+        html[data-theme="bauhaus"] .bh-disc { position: absolute; right: calc(var(--bh-side-w) - 7vw); top: calc(var(--bh-top-h) + 5vh); width: 30vw; height: 30vw; border-radius: 50%; background: var(--bh-blue); border: 8px solid var(--bh-ink); z-index: 1; }
+        html[data-theme="bauhaus"] .bh-disc::after { content: ''; position: absolute; inset: 12%; border-radius: 50%; border: 5px solid rgba(234,227,210,0.55); }
+        html[data-theme="bauhaus"] .bh-wedge { position: absolute; left: calc(var(--bh-rail-w) - 8vw); bottom: calc(var(--bh-bottom-h) - 6vh); width: 66vw; height: 40vh; background: var(--bh-red); clip-path: polygon(0 100%, 76% 0, 100% 0, 24% 100%); z-index: 1; }
+        html[data-theme="bauhaus"] .bh-stripe { position: absolute; right: var(--bh-side-w); top: var(--bh-top-h); bottom: var(--bh-bottom-h); width: 3.2vw; background: var(--bh-yellow); border-left: 6px solid var(--bh-ink); z-index: 2; }
+        html[data-theme="bauhaus"] .bh-rule { position: absolute; left: var(--bh-rail-w); right: var(--bh-side-w); top: 18vh; height: 4px; background: var(--bh-ink); transform: rotate(-9deg); z-index: 2; }
+        html[data-theme="bauhaus"] .bh-side { position: absolute; top: var(--bh-top-h); bottom: var(--bh-bottom-h); right: 0; width: var(--bh-side-w); z-index: 3; background: var(--bh-red); border-left: 6px solid var(--bh-ink); display: flex; align-items: center; justify-content: center; }
+        html[data-theme="bauhaus"] .bh-side span { writing-mode: vertical-rl; text-orientation: upright; transform: none; font-family: var(--bh-latin); font-weight: 700; font-size: clamp(11px, 0.95vw, 15px); letter-spacing: 0.26em; color: var(--bh-paper); text-transform: uppercase; white-space: nowrap; }
+        html[data-theme="bauhaus"] .bh-side::after { content: ''; position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); width: 12px; height: 12px; background: var(--bh-ink); }
+
+        /* --- 主界面：左栏名单 / 舞台 --- */
+        html[data-theme="bauhaus"] #standardModeUI { position: fixed; left: 0; right: var(--bh-side-w); top: var(--bh-top-h); bottom: var(--bh-bottom-h); width: auto; height: auto; margin: 0; padding: 0; display: flex; flex-direction: row; align-items: stretch; z-index: 10; }
+        html[data-theme="bauhaus"] #standardModeUI .list-wrapper { position: relative; flex: 0 0 var(--bh-rail-w); width: var(--bh-rail-w); height: auto; min-width: 0; min-height: 0; margin: 0; display: flex; flex-direction: column; border-right: 6px solid var(--bh-ink); background: var(--bh-ink); color: var(--bh-paper); transform: none; -webkit-mask-image: none; mask-image: none; contain: none; pointer-events: none; z-index: 2; }
+        html[data-theme="bauhaus"] #standardModeUI .list-wrapper::before { content: 'Roll Call · 名单'; flex: none; padding: 0.95rem 1.2rem 0.8rem; border-bottom: 1px solid rgba(240,235,225,0.22); font-family: var(--bh-latin); font-weight: 600; font-size: 0.72rem; letter-spacing: 0.28em; color: var(--bh-yellow); text-transform: uppercase; }
+        html[data-theme="bauhaus"] #standardModeUI .name-scroll-area { flex: 1 1 auto; height: auto; min-height: 0; contain: layout paint; }
+        html[data-theme="bauhaus"] #standardModeUI .name-scroll-area::before { content: ''; position: absolute; left: 0; right: 0; top: 35vh; height: 2px; background: var(--bh-yellow); pointer-events: none; z-index: 2; transition: opacity 0.2s; }
+        html[data-theme="bauhaus"] #standardModeUI .name-scroll-area::after { content: ''; position: absolute; right: 0; top: calc(35vh - 8px); border-top: 8px solid transparent; border-bottom: 8px solid transparent; border-right: 13px solid var(--bh-red); pointer-events: none; z-index: 2; transition: opacity 0.2s; }
+        html[data-theme="bauhaus"] body:has(#resultPanel.revealed) .name-scroll-area::before,
+        html[data-theme="bauhaus"] body:has(#resultPanel.revealed) .name-scroll-area::after { opacity: 0; }
+        html[data-theme="bauhaus"] #standardModeUI .student-item { height: var(--bh-item-h); line-height: var(--bh-item-h); box-sizing: border-box; display: flex; align-items: center; gap: 0.8rem; text-align: left; padding: 0 1.2rem; font-family: var(--bh-cjk); font-size: clamp(14px, 1.05vw, 19px); font-weight: 700; letter-spacing: 0.04em; color: #efe7d6; transform: none; opacity: 1; white-space: nowrap; border-bottom: 1px solid rgba(240,235,225,0.12); text-shadow: none; transition: background 0.15s, color 0.15s; }
+        html[data-theme="bauhaus"] #standardModeUI .student-item::before { content: attr(data-id); font-family: var(--bh-latin); font-weight: 500; font-size: 0.72rem; letter-spacing: 0.12em; color: var(--bh-yellow); flex: none; width: 1.7em; }
+        html[data-theme="bauhaus"] #standardModeUI .student-item.active { opacity: 1; color: var(--bh-ink); background: var(--bh-yellow); text-shadow: none; }
+        html[data-theme="bauhaus"] #standardModeUI .student-item.active::before { color: var(--bh-ink); }
+        html[data-theme="bauhaus"] #standardModeUI .student-item.tactical-glitch { color: #fff !important; background: var(--bh-red); text-shadow: -8px 0 #fff, 8px 0 var(--bh-yellow); }
+        html[data-theme="bauhaus"] #standardModeUI .list-wrapper.animate-in { animation: bhListIn 0.9s cubic-bezier(0.175, 0.885, 0.32, 1.1) both; }
+        @keyframes bhListIn { 0% { opacity: 0; transform: translateX(-60px); } 100% { opacity: 1; transform: none; } }
+
+        /* --- 结果舞台 --- */
+        html[data-theme="bauhaus"] #standardModeUI .result-panel { position: relative; flex: 1 1 auto; min-width: 0; width: auto; height: auto; margin: 0; padding: 0 3.4vw 0 6vw; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; background: none; z-index: 3; }
+        html[data-theme="bauhaus"] .result-panel .scan-line { position: absolute; left: 0; top: 0; width: 100%; height: 4px; background: var(--bh-ink); box-shadow: none; opacity: 0; z-index: 10; }
+        html[data-theme="bauhaus"] .result-panel .info-group { padding-left: 0; }
+        html[data-theme="bauhaus"] .result-panel .label-text { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 1.8vh; padding-left: 0; font-family: var(--bh-latin); font-weight: 500; font-size: clamp(16px, 1.25vw, 22px); letter-spacing: 0.18em; color: var(--bh-ink); text-transform: uppercase; }
+        html[data-theme="bauhaus"] .result-panel .label-text::before { content: ''; width: 9px; height: 9px; background: var(--bh-red); margin-right: 0; border-radius: 0; }
+        html[data-theme="bauhaus"] .result-panel .big-name { display: block; width: fit-content; font-family: var(--bh-cjk); font-weight: 900; font-size: clamp(84px, 12.5vw, 210px); line-height: 0.95; letter-spacing: -0.01em; margin: 0; padding: 0.04em 0.06em; white-space: nowrap; color: var(--bh-ink); background-image: linear-gradient(transparent 57%, var(--bh-yellow) 57%, var(--bh-yellow) 91%, transparent 91%); -webkit-background-clip: border-box; background-clip: border-box; -webkit-text-fill-color: var(--bh-ink); text-shadow: none; }
+        html[data-theme="bauhaus"] .priority-target .big-name { background-image: linear-gradient(transparent 57%, var(--bh-blue) 57%, var(--bh-blue) 91%, transparent 91%); -webkit-background-clip: border-box; background-clip: border-box; -webkit-text-fill-color: var(--bh-ink); color: var(--bh-ink); text-shadow: none; }
+        html[data-theme="bauhaus"] .priority-target .scan-line { background: var(--bh-red); box-shadow: none; }
+        html[data-theme="bauhaus"] .result-panel .count-badge,
+        html[data-theme="bauhaus"] .result-panel .mode-badge,
+        html[data-theme="bauhaus"] .result-panel .priority-badge { display: inline-block; vertical-align: top; margin: 2.4vh 0.7rem 0 0; padding: 0.42rem 0.8rem 0.36rem 0.85rem; border: 3px solid var(--bh-ink); border-radius: 0; font-family: var(--bh-latin); font-weight: 500; font-size: 0.8rem; letter-spacing: 0.16em; text-transform: uppercase; white-space: nowrap; box-shadow: none; opacity: 1; }
+        html[data-theme="bauhaus"] .result-panel .count-badge { background: var(--bh-ink); color: var(--bh-paper); border-color: var(--bh-ink); }
+        html[data-theme="bauhaus"] .result-panel .mode-badge { background: var(--bh-red); color: var(--bh-paper); border-color: var(--bh-ink); }
+        html[data-theme="bauhaus"] .result-panel .priority-badge { display: none; background: var(--bh-blue); color: var(--bh-paper); border-color: var(--bh-ink); animation: none; }
+        html[data-theme="bauhaus"] .priority-target .priority-badge { display: inline-block; animation: none; }
+        html[data-theme="bauhaus"] #charResultPanel .big-name { font-size: clamp(64px, 10vw, 150px) !important; }
+        html[data-theme="bauhaus"] #charResultPanel .priority-badge { margin: 1.6vh 0.7rem 0 0 !important; }
+
+        /* --- 底部按钮栏与设置按钮 --- */
+        html[data-theme="bauhaus"] #mainBtnGroup { position: fixed; left: 0; right: 0; bottom: 0; top: auto; width: auto; height: var(--bh-bottom-h); transform: none; display: flex; align-items: center; justify-content: flex-end; gap: 1rem; padding: 0 calc(2.4vw + 46px + 1.2rem) 0 2.4vw; background: var(--bh-paper-hi); border-top: 6px solid var(--bh-ink); z-index: 100; }
+        html[data-theme="bauhaus"] #mainBtnGroup::before { content: "A.C.O.C. RANDOM PICKER · 点名系统\A 名单已装载 · 按 START 开始，STOP 抽选"; white-space: pre; margin-right: auto; font-family: var(--bh-cjk); font-size: 0.78rem; line-height: 1.6; letter-spacing: 0.12em; color: rgba(20,20,20,0.72); }
+        html[data-theme="bauhaus"] .btn-group.animate-in { animation: bhBtnIn 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both 0.3s; }
+        @keyframes bhBtnIn { 0% { opacity: 0; transform: translateY(40px); } 100% { opacity: 1; transform: none; } }
+        html[data-theme="bauhaus"] .tech-btn { font-family: var(--bh-latin); font-weight: 700; font-size: 1.05rem; letter-spacing: 0.24em; text-transform: uppercase; padding: 0 1.4rem; height: 60%; min-height: 46px; width: clamp(140px, 14vw, 220px); background: var(--bh-ink); color: var(--bh-paper); border: 4px solid var(--bh-ink); border-radius: 0; clip-path: none; cursor: pointer; transition: background 0.15s, color 0.15s, border-color 0.15s; }
+        html[data-theme="bauhaus"] .tech-btn:hover:not(:disabled) { background: var(--bh-yellow); color: var(--bh-ink); }
+        html[data-theme="bauhaus"] .tech-btn:disabled { opacity: 0.35; }
+        html[data-theme="bauhaus"] #stopBtn { background: var(--bh-red); color: var(--bh-paper); border-color: var(--bh-ink); }
+        html[data-theme="bauhaus"] #stopBtn:hover:not(:disabled) { background: var(--bh-ink); color: var(--bh-paper); }
+        html[data-theme="bauhaus"] #stopBtn:disabled { background: transparent; color: rgba(20,20,20,0.32); border-color: rgba(20,20,20,0.32); }
+        html[data-theme="bauhaus"] #charResetBtn { background: var(--bh-ink); color: var(--bh-paper); border-color: var(--bh-ink); }
+        html[data-theme="bauhaus"] #charResetBtn:hover { background: var(--bh-yellow); color: var(--bh-ink); border-color: var(--bh-ink); }
+        html[data-theme="bauhaus"] #openMenuBtn { position: fixed; right: 2.4vw; bottom: calc((var(--bh-bottom-h) - 46px) / 2); width: 46px; height: 46px; border: 4px solid var(--bh-ink); border-radius: 0; background: var(--bh-paper); color: var(--bh-ink); display: flex; justify-content: center; align-items: center; font-size: 22px; line-height: 1; z-index: 101; cursor: pointer; transition: background 0.15s, color 0.15s; }
+        html[data-theme="bauhaus"] #openMenuBtn:hover { background: var(--bh-ink); color: var(--bh-paper); transform: none; }
+
+        /* --- 设置菜单 --- */
+        html[data-theme="bauhaus"] .menu-container { background: var(--bh-paper-hi); border: 6px solid var(--bh-ink); border-radius: 0; box-shadow: none; color: var(--bh-ink); font-family: var(--bh-cjk); }
+        html[data-theme="bauhaus"] .menu-header { border-bottom: 3px solid var(--bh-ink); }
+        html[data-theme="bauhaus"] .menu-title { color: var(--bh-ink); font-family: var(--bh-latin); letter-spacing: 0.08em; }
+        html[data-theme="bauhaus"] .class-title-badge { background: var(--bh-ink); color: var(--bh-paper); border-radius: 0; font-family: var(--bh-latin); }
+        html[data-theme="bauhaus"] .close-menu { color: var(--bh-ink); font-family: var(--bh-latin); letter-spacing: 0.1em; }
+        html[data-theme="bauhaus"] .close-menu:hover { color: var(--bh-red); }
+        html[data-theme="bauhaus"] .menu-action { border: 2px solid var(--bh-ink); border-radius: 0; color: var(--bh-ink); background: transparent; }
+        html[data-theme="bauhaus"] .menu-action:hover { background: var(--bh-ink); color: var(--bh-paper); border-color: var(--bh-ink); }
+        html[data-theme="bauhaus"] .mode-control-area { background: var(--bh-paper); border: 3px solid var(--bh-ink); border-left: 9px solid var(--bh-red); border-radius: 0; }
+        html[data-theme="bauhaus"] .mode-switch-btn { border: 3px solid var(--bh-ink); background: transparent; color: var(--bh-ink); font-family: var(--bh-cjk); font-weight: 900; }
+        html[data-theme="bauhaus"] .mode-switch-btn:hover { background: var(--bh-ink); color: var(--bh-paper); }
+        html[data-theme="bauhaus"] .tab-btn { border: 3px solid var(--bh-ink); background: transparent; color: var(--bh-ink); font-family: var(--bh-cjk); font-weight: 900; }
+        html[data-theme="bauhaus"] .tab-btn:hover { background: var(--bh-yellow); color: var(--bh-ink); }
+        html[data-theme="bauhaus"] .tab-btn.active { background: var(--bh-ink); color: var(--bh-paper); }
+        html[data-theme="bauhaus"] .tab-content h3 { color: var(--bh-ink); }
+        html[data-theme="bauhaus"] .data-table th { background: var(--bh-ink); color: var(--bh-paper); font-family: var(--bh-cjk); }
+        html[data-theme="bauhaus"] .data-table td { border-bottom: 1px solid rgba(20,20,20,0.16); color: var(--bh-ink); }
+        html[data-theme="bauhaus"] .fixed-select { border: 2px solid var(--bh-ink); border-radius: 0; background: var(--bh-paper-hi); color: var(--bh-ink); font-family: var(--bh-latin); }
+        html[data-theme="bauhaus"] .stat-bar-bg { border-radius: 0; background: rgba(20,20,20,0.12); }
+        html[data-theme="bauhaus"] .stat-bar-fill { background: var(--bh-ink); }
+        html[data-theme="bauhaus"] .note-box { background: var(--bh-yellow); color: var(--bh-ink); border-radius: 0; }
+        html[data-theme="bauhaus"] .menu-note { color: rgba(20,20,20,0.7); }
+        html[data-theme="bauhaus"] .theme-row { background: var(--bh-paper); border-left: 9px solid var(--bh-ink); border-radius: 0; }
+        html[data-theme="bauhaus"] .theme-name { color: var(--bh-ink); }
+        html[data-theme="bauhaus"] .theme-desc { color: rgba(20,20,20,0.62); }
+        html[data-theme="bauhaus"] .small-btn { border: 3px solid var(--bh-ink); border-radius: 0; background: var(--bh-paper); color: var(--bh-ink); font-family: var(--bh-cjk); font-weight: 700; }
+        html[data-theme="bauhaus"] .small-btn:hover { background: var(--bh-ink); color: var(--bh-paper); }
+        html[data-theme="bauhaus"] .menu-hr { border-top-color: rgba(20,20,20,0.22) !important; }
+        html[data-theme="bauhaus"] #expSettingsArea { border-top-color: rgba(20,20,20,0.3) !important; }
+        html[data-theme="bauhaus"] .menu-container ::-webkit-scrollbar-thumb { background: var(--bh-ink); }
+
+        /* --- 模式选择全屏 --- */
+        html[data-theme="bauhaus"] .mode-select-fullscreen { background: rgba(234,227,210,0.95); }
+        html[data-theme="bauhaus"] .mode-grid-overlay { background-image: linear-gradient(rgba(20,20,20,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(20,20,20,0.07) 1px, transparent 1px); background-size: 64px 64px; }
+        html[data-theme="bauhaus"] .tech-blade { background: var(--bh-ink); }
+        html[data-theme="bauhaus"] .tech-blade::before { background: var(--bh-yellow); }
+        html[data-theme="bauhaus"] .mode-option-text { color: var(--bh-ink); font-family: var(--bh-cjk); text-shadow: none; }
+        html[data-theme="bauhaus"] .mode-option-zone::before { background: rgba(20,20,20,0.07); transform: scaleX(0); }
+        html[data-theme="bauhaus"] .mode-option-zone:hover::before { transform: scaleX(1); }
+        html[data-theme="bauhaus"] #zone-random:hover .mode-option-text { color: var(--zone-random); transform: none; }
+        html[data-theme="bauhaus"] #zone-deduct:hover .mode-option-text { color: var(--zone-deduct); transform: none; }
+        html[data-theme="bauhaus"] #zone-multi:hover .mode-option-text { color: var(--zone-multi); transform: none; }
+        html[data-theme="bauhaus"] #zone-char:hover .mode-option-text { color: var(--zone-char); transform: none; }
+        html[data-theme="bauhaus"] #zone-random:hover .mode-option-text::before,
+        html[data-theme="bauhaus"] #zone-random:hover .mode-option-text::after { border-color: var(--zone-random); transform: translateX(0); opacity: 1; }
+        html[data-theme="bauhaus"] #zone-deduct:hover .mode-option-text::before,
+        html[data-theme="bauhaus"] #zone-deduct:hover .mode-option-text::after { border-color: var(--zone-deduct); transform: translateX(0); opacity: 1; }
+        html[data-theme="bauhaus"] #zone-multi:hover .mode-option-text::before,
+        html[data-theme="bauhaus"] #zone-multi:hover .mode-option-text::after { border-color: var(--zone-multi); transform: translateX(0); opacity: 1; }
+        html[data-theme="bauhaus"] #zone-char:hover .mode-option-text::before,
+        html[data-theme="bauhaus"] #zone-char:hover .mode-option-text::after { border-color: var(--zone-char); transform: translateX(0); opacity: 1; }
+
+        /* --- 连续抽取与轮字抽取 --- */
+        html[data-theme="bauhaus"] .multi-container,
+        html[data-theme="bauhaus"] .char-mode-container { position: fixed; left: 0; right: var(--bh-side-w); top: var(--bh-top-h); bottom: var(--bh-bottom-h); width: auto; height: auto; z-index: 10; }
+        html[data-theme="bauhaus"] .char-mode-container { padding-left: 0; }
+        html[data-theme="bauhaus"] .multi-setup-panel { background: var(--bh-paper-hi); border: 6px solid var(--bh-ink); box-shadow: none; clip-path: none; border-radius: 0; left: 6%; }
+        html[data-theme="bauhaus"] .multi-setup-panel h2 { color: var(--bh-ink); font-family: var(--bh-cjk); }
+        html[data-theme="bauhaus"] .multi-setup-input { border: 4px solid var(--bh-ink); color: var(--bh-ink); background: var(--bh-paper); font-family: var(--bh-latin); }
+        html[data-theme="bauhaus"] #confirmMultiBtn { height: auto !important; padding: 0.8rem 2.6rem !important; margin-top: 0.6rem; }
+        html[data-theme="bauhaus"] .multi-lists-panel { width: 96%; max-height: 78vh; gap: 12px; }
+        html[data-theme="bauhaus"] .multi-lists-panel .multi-col-wrapper,
+        html[data-theme="bauhaus"] .char-lists-panel .multi-col-wrapper { background: var(--bh-ink); border-right: 4px solid var(--bh-ink); border-left: 4px solid var(--bh-ink); transform: none; -webkit-mask-image: none; mask-image: none; }
+        html[data-theme="bauhaus"] .multi-lists-panel .multi-col-wrapper { height: 62vh; width: 150px; }
+        html[data-theme="bauhaus"] .char-lists-panel { height: 72vh; gap: 16px; }
+        html[data-theme="bauhaus"] .char-lists-panel .multi-col-wrapper { width: 200px; height: 72vh; }
+        html[data-theme="bauhaus"] .char-lists-panel .multi-col-wrapper.animate-in { animation: bhColIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.1) both; }
+        @keyframes bhColIn { 0% { opacity: 0; transform: translateX(-40px); } 100% { opacity: 1; transform: none; } }
+        html[data-theme="bauhaus"] .multi-lists-panel .multi-col-wrapper .multi-student-item,
+        html[data-theme="bauhaus"] .char-lists-panel .multi-student-item { color: #efe7d6; transform: none; opacity: 0.85; font-family: var(--bh-cjk); }
+        html[data-theme="bauhaus"] .multi-lists-panel .multi-col-wrapper .multi-student-item.active,
+        html[data-theme="bauhaus"] .char-lists-panel .multi-student-item.active { color: var(--bh-ink); background: var(--bh-yellow); opacity: 1; text-shadow: none; }
+        html[data-theme="bauhaus"] .char-lists-panel .multi-student-item { font-size: clamp(28px, 3.6vw, 64px); }
+        html[data-theme="bauhaus"] .multi-winners-grid { width: 100%; max-width: none; height: 66vh; box-sizing: border-box; padding: 0 4vw; gap: 12px; margin-bottom: 1.6vh; }
+        html[data-theme="bauhaus"] .multi-winner-card { background: var(--bh-paper-hi); color: var(--bh-ink); border: 4px solid var(--bh-ink); clip-path: none; border-radius: 0; box-shadow: none; }
+        html[data-theme="bauhaus"] .multi-winner-card:hover { transform: none; box-shadow: none; }
+        html[data-theme="bauhaus"] .multi-winner-card.pop { transform: none; opacity: 1; }
+        html[data-theme="bauhaus"] .multi-winner-card.priority-target::before,
+        html[data-theme="bauhaus"] .multi-winner-card.priority-target::after { display: none; }
+        html[data-theme="bauhaus"] .winner-id-badge { color: rgba(20,20,20,0.5); font-family: var(--bh-latin); }
+        html[data-theme="bauhaus"] .priority-tag { background: var(--bh-blue); color: var(--bh-paper); border-radius: 0; box-shadow: none; font-family: var(--bh-latin); }
+        html[data-theme="bauhaus"] .multi-result-panel .tech-btn { height: 46px; }
+
+        /* --- 启动装载与开机动画 --- */
+        html[data-theme="bauhaus"] .startup-screen { background: rgba(234,227,210,0.88); }
+        html[data-theme="bauhaus"] .startup-box { background: var(--bh-paper-hi); border: 6px solid var(--bh-ink); clip-path: none; box-shadow: none; border-radius: 0; }
+        html[data-theme="bauhaus"] .startup-box::before { content: 'SYS.INIT // A.C.O.C. 主题与名单加载'; color: var(--bh-ink); font-family: var(--bh-latin); letter-spacing: 0.22em; }
+        html[data-theme="bauhaus"] .startup-box h1 { color: var(--bh-ink); font-family: var(--bh-cjk); }
+        html[data-theme="bauhaus"] .class-btn { background: var(--bh-paper); border: 3px solid var(--bh-ink); border-radius: 0; color: var(--bh-ink); font-family: var(--bh-cjk); font-weight: 700; box-shadow: none; }
+        html[data-theme="bauhaus"] .class-btn:hover { background: var(--bh-yellow); border-color: var(--bh-ink); color: var(--bh-ink); }
+        html[data-theme="bauhaus"] .class-btn.highlight { background: var(--bh-ink); border-color: var(--bh-ink); color: var(--bh-paper); }
+        html[data-theme="bauhaus"] .class-btn.highlight:hover { background: var(--bh-red); color: var(--bh-paper); box-shadow: none; }
+        html[data-theme="bauhaus"] .startup-box div[style*="color:#888"] { color: rgba(20,20,20,0.55) !important; }
+        html[data-theme="bauhaus"] #bootSequenceOverlay { background: var(--bh-paper); }
+        html[data-theme="bauhaus"] .boot-box { background: var(--bh-ink); border: 4px solid var(--bh-ink); border-left: 9px solid var(--bh-red); color: var(--bh-paper); box-shadow: none; font-family: var(--bh-cjk); }
+        html[data-theme="bauhaus"] .boot-cursor { background: var(--bh-yellow); }
+        html[data-theme="bauhaus"] .boot-curtain { background: var(--bh-red); }
+        html[data-theme="bauhaus"] .boot-progress-bar { background: rgba(240,235,225,0.16); }
+        html[data-theme="bauhaus"] .boot-progress-fill { background: var(--bh-yellow); }
+
+        /* --- 主题切换擦除条 --- */
+        html[data-theme="bauhaus"] .theme-wipe i:nth-child(1) { background: var(--bh-red); box-shadow: 0 0 26px rgba(217,58,43,0.8); }
+        html[data-theme="bauhaus"] .theme-wipe i:nth-child(2) { background: var(--bh-yellow); box-shadow: 0 0 26px rgba(242,194,48,0.8); }
+        html[data-theme="bauhaus"] .theme-wipe i:nth-child(3) { background: var(--bh-blue); box-shadow: 0 0 26px rgba(31,78,156,0.8); }
+        html[data-theme="bauhaus"] .theme-wipe span { background: var(--bh-paper); mix-blend-mode: normal; }
+
     </style>
 </head>
 <body>
@@ -1013,9 +1224,27 @@
     <div class="crt-overlay crt-scan-bar"></div>
     <div class="theme-wipe" id="themeWipe"><i></i><i></i><i></i><span></span></div>
 
+    <!-- 包豪斯主题的构成主义装饰层（其余主题下 display:none） -->
+    <div class="bh-layer" aria-hidden="true">
+        <div class="bh-top">
+            <span class="bh-logo">A.C.O.C<b>.</b></span>
+            <span class="bh-top-mark"></span>
+            <span class="bh-top-sub">Random Picker · 点名系统</span>
+            <span class="bh-top-right">
+                <span class="bh-tag">Bauhaus · Constructivism</span>
+                <span class="bh-no">NO.06</span>
+            </span>
+        </div>
+        <div class="bh-disc"></div>
+        <div class="bh-wedge"></div>
+        <div class="bh-stripe"></div>
+        <div class="bh-rule"></div>
+        <div class="bh-side"><span>随机点名系统 · Random Picker</span></div>
+    </div>
+
     <script>
         /* 功能开关，由配置器写入 */
-        const FEATURES = {char: true, data: true, deduct: true, exp: true, fixed: true, glitch: true, menu: true, modeswitch: true, multi: true, other: true, prob: true, roster: true, stats: true, theme_at: true, theme_classic: true, theme_switch: true};
+        const FEATURES = {char: true, data: true, deduct: true, exp: true, fixed: true, glitch: true, menu: true, modeswitch: true, multi: true, other: true, prob: true, roster: true, stats: true, theme_at: true, theme_bauhaus: true, theme_classic: true, theme_switch: true};
 
         setInterval(() => {
             const now = new Date();
@@ -1346,7 +1575,12 @@
         }
 
         function clearSave() {
-            try { localStorage.removeItem(SAVE_KEY); } catch (e) { /* 没用过就算了 */ }
+            /* 主题不算"记录"，清统计时留着它，免得下次打开又变回默认主题 */
+            const keepTheme = readStore().theme;
+            try {
+                localStorage.removeItem(SAVE_KEY);
+                if (keepTheme) writeStore({ theme: keepTheme });
+            } catch (e) { /* 没用过就算了 */ }
             lastSavedJson = '';
         }
 
@@ -1441,6 +1675,9 @@
             'classic': { 'random': '#ffab91', 'deduct': '#c2e2d8', 'multi': '#c9554f', 'char': '#8e6bd8' },
             'at': { 'random': '#7b8aff', 'deduct': '#ff7fb4', 'multi': '#d5f06a', 'char': '#7dfff0' }
         };
+        MODE_COLORS.bauhaus = { 'random': '#d93a2b', 'deduct': '#1f4e9c', 'multi': '#f2c230', 'char': '#141414' };
+        MODE_INK.bauhaus = { 'random': '#f4efe2', 'deduct': '#f4efe2', 'multi': '#141414', 'char': '#f4efe2' };
+        MODE_SOFT.bauhaus = { 'random': '#eb8f7f', 'deduct': '#8aa6cf', 'multi': '#f8e2a6', 'char': '#6b6b6b' };
         function applyModeColors() {
             const root = document.documentElement.style;
             root.setProperty('--primary-color', MODE_COLORS[currentTheme][currentMode]);
@@ -1479,8 +1716,9 @@
         }
 
         let isRunning = false, scrollOffset = 0, speed = 0, animId;
-        /* 名字行高必须与 CSS 中对应列表项的高度一致：经典主题 9vh，AT 主题 --at-band-item-h */
+        /* 名字行高必须与 CSS 中对应列表项的高度一致：经典主题 9vh，AT 主题 --at-band-item-h，包豪斯 7vh */
         const ITEM_HEIGHT_VH = { classic: 0.09, at: 0.07 };
+        ITEM_HEIGHT_VH.bauhaus = 0.07;
         function refItemHeight() { return window.innerHeight * ITEM_HEIGHT_VH[currentTheme]; }
         let ITEM_HEIGHT_PX = refItemHeight();
         let totalHeight = 0;
@@ -2293,20 +2531,38 @@
         });
 
         const themeWipe = document.getElementById('themeWipe');
+        const THEME_INFO = {
+            'at': { name: '暗境节点 [AT]', desc: '霓虹色带 · 暗色主题', short: '暗色主题' },
+            'classic': { name: '经典节点 [CLASSIC]', desc: '暖色经典 · 亮色主题', short: '经典主题' }
+        };
+        const THEME_ORDER = ['at', 'classic'];
+        /* 包豪斯主题：仅当模板保留 theme_bauhaus 时才存在 */
+        THEME_INFO.bauhaus = { name: '包豪斯节点 [BAUHAUS]', desc: '构成主义 · 纸白三原色', short: '包豪斯主题' };
+        THEME_ORDER.push('bauhaus');
 
+        function availableThemes() {
+            return THEME_ORDER.filter(t => t === 'at' ? !!FEATURES.theme_at
+                : t === 'classic' ? !!FEATURES.theme_classic
+                : t === 'bauhaus' ? !!FEATURES.theme_bauhaus : false);
+        }
+        function nextTheme() {
+            const list = availableThemes();
+            const i = list.indexOf(currentTheme);
+            return list.length ? list[(i + 1) % list.length] : currentTheme;
+        }
         function updateThemePanel() {
-            const isAt = currentTheme === 'at';
-            document.getElementById('themeNameLabel').textContent = isAt ? '暗境节点 [AT]' : '经典节点 [CLASSIC]';
-            document.getElementById('themeDescLabel').textContent = isAt ? '霓虹色带 · 暗色主题（当前）' : '暖色经典 · 亮色主题（当前）';
-            document.getElementById('switchThemeBtn').textContent = isAt ? '切换至经典主题' : '切换至暗色主题';
+            const info = THEME_INFO[currentTheme];
+            document.getElementById('themeNameLabel').textContent = info.name;
+            document.getElementById('themeDescLabel').textContent = info.desc + '（当前）';
+            document.getElementById('switchThemeBtn').textContent = '切换至' + THEME_INFO[nextTheme()].short;
         }
 
         function switchTheme(target) {
-            if (isThemeSwitching || target === currentTheme || !MODE_COLORS[target]) return;
+            if (isThemeSwitching || target === currentTheme || !MODE_COLORS[target] || !availableThemes().includes(target)) return;
             isThemeSwitching = true;
             updateLog(`VISUAL CORE REWRITE :: ${target.toUpperCase()}`);
 
-            globalCurtain.style.setProperty('--curtain-color', target === 'at' ? '#00fce0' : '#d84315');
+            globalCurtain.style.setProperty('--curtain-color', target === 'at' ? '#00fce0' : target === 'bauhaus' ? '#d93a2b' : '#d84315');
             globalCurtain.classList.toggle('curtain-rainbow', target === 'at');
             globalCurtain.classList.add('active', 'wipe-in');
             globalCurtain.classList.remove('wipe-out');
@@ -2314,7 +2570,10 @@
             setTimeout(() => {
                 currentTheme = target;
                 document.documentElement.setAttribute('data-theme', target);
-                /* 两个主题的行高不同，切主题后按新行高折回滚动量，否则中奖名字会偏离中心 */
+                /* 主题跨启动继承：记住这次选的主题，下次打开直接用它 */
+                const store = readStore();
+                if (store.theme !== target) { store.theme = target; writeStore(store); }
+                /* 各主题的行高不同，切主题后按新行高折回滚动量，否则中奖名字会偏离中心 */
                 const prevItemH = ITEM_HEIGHT_PX;
                 ITEM_HEIGHT_PX = refItemHeight();
                 if (prevItemH > 0) scrollOffset = scrollOffset / prevItemH * ITEM_HEIGHT_PX;
@@ -2340,7 +2599,19 @@
             }, 780);
         }
 
-        document.getElementById('switchThemeBtn').addEventListener('click', () => { switchTheme(currentTheme === 'at' ? 'classic' : 'at'); });
+        document.getElementById('switchThemeBtn').addEventListener('click', () => { switchTheme(nextTheme()); });
+
+        /* 主题跨启动继承：上一次切到哪个主题，下次打开就还是哪个主题（模板里被裁掉的皮肤直接忽略） */
+        (function restoreTheme() {
+            const saved = readStore().theme;
+            if (!saved || saved === currentTheme || !MODE_COLORS[saved] || !availableThemes().includes(saved)) return;
+            currentTheme = saved;
+            document.documentElement.setAttribute('data-theme', saved);
+            ITEM_HEIGHT_PX = refItemHeight();
+            totalHeight = studentsData.length * ITEM_HEIGHT_PX;
+            applyModeColors();
+            positionAtBand();
+        })();
         updateThemePanel();
 
         window.addEventListener('resize', () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; positionAtBand(); });
